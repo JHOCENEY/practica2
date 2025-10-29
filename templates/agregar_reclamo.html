@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Agregar Reclamo</h2>
+<form method="POST">
+<div class="mb-3">
+<label>Usuario:</label>
+<select class="form-select" name="usuario" required>
+{% for u in usuarios %}
+<option value="{{ u[0] }}">{{ u[1] }}</option>
+{% endfor %}
+</select>
+</div>
+<div class="mb-3">
+<label>Asunto:</label>
+<input type="text" name="asunto" class="form-control" required>
+</div>
+<div class="mb-3">
+<label>Descripción:</label>
+<textarea name="descripcion" class="form-control" required></textarea>
+</div>
+<button type="submit" class="btn btn-info">Agregar</button>
+</form>
+{% endblock %}

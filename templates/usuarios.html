@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Gestión de Usuarios</h2>
+
+<h4>Agregar Usuario</h4>
+<form method="POST">
+<div class="mb-3">
+<label>Nombre:</label>
+<input type="text" name="nombre" class="form-control" required>
+</div>
+<div class="mb-3">
+<label>Correo:</label>
+<input type="email" name="correo" class="form-control" required>
+</div>
+<div class="mb-3">
+<label>Tipo:</label>
+<input type="text" name="tipo" class="form-control" value="cliente" required>
+</div>
+<button type="submit" class="btn btn-info">Agregar Usuario</button>
+</form>
+
+<h4 class="mt-4">Usuarios existentes</h4>
+<table class="table table-hover">
+<thead style="background-color:#0d6efd; color:white;">
+<tr>
+<th>ID</th>
+<th>Nombre</th>
+<th>Correo</th>
+<th>Tipo</th>
+</tr>
+</thead>
+<tbody>
+{% for u in usuarios %}
+<tr>
+<td>{{ u[0] }}</td>
+<td>{{ u[1] }}</td>
+<td>{{ u[2] }}</td>
+<td>{{ u[3] }}</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+{% endblock %}

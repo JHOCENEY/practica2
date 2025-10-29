@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Reclamo #{{ reclamo[0] }} - {{ reclamo[1] }}</h2>
+<p><strong>Usuario:</strong> {{ reclamo[4] }}</p>
+<p><strong>Estado:</strong> 
+{% if reclamo[3]=='pendiente' %}
+<span class="badge bg-info text-dark">{{ reclamo[3] }}</span>
+{% else %}
+<span class="badge bg-primary">{{ reclamo[3] }}</span>
+{% endif %}
+</p>
+<p><strong>Descripción:</strong> {{ reclamo[2] }}</p>
+
+<h4>Respuestas</h4>
+{% for resp in respuestas %}
+<div class="card mb-2">
+<div class="card-body">
+<p>{{ resp[0] }}</p>
+<small>{{ resp[1] }}</small>
+</div>
+</div>
+{% endfor %}
+
+<h4>Agregar Respuesta</h4>
+<form method="POST">
+<div class="mb-3">
+<textarea name="respuesta" class="form-control" required></textarea>
+</div>
+<button type="submit" class="btn btn-primary">Responder</button>
+</form>
+{% endblock %}
